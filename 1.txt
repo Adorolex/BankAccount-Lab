@@ -1,0 +1,185 @@
+public class BankAccount {
+
+    String ownerName;
+    String accountNumber;
+    double balance;
+
+    // Constants
+    static final double WITHDRAWAL_LIMIT = 1000.0;
+    static final double OVERDRAFT_FEE = 10.0;
+
+    // Constructor
+    public BankAccount(String ownerName, String accountNumber, double balance) {
+        this.ownerName = ownerName;
+        this.accountNumber = accountNumber;
+        this.balance = balance;
+    }
+
+    // Deposit method
+    public void deposit(double amount) {
+        balance += amount;
+        System.out.println("Deposited: $" + amount);
+    }
+
+    // Withdraw method with limit and overdraft fee
+    public void withdraw(double amount) {
+
+        // Check withdrawal limit
+        if (amount > WITHDRAWAL_LIMIT) {
+            System.out.println("Withdrawal denied! Maximum allowed is $" + WITHDRAWAL_LIMIT);
+            return;
+        }
+
+        // Withdraw money
+        balance -= amount;
+        System.out.println("Withdrawn: $" + amount);
+
+        // Check overdraft
+        if (balance < 0) {
+            balance -= OVERDRAFT_FEE;
+            System.out.println("Overdraft fee charged: $" + OVERDRAFT_FEE);
+        }
+    }
+
+    // Display balance
+    public void displayBalance() {
+        System.out.println("Current balance: $" + balance);
+    }
+}
+
+public class Main {
+
+    public static void main(String[] args) {
+
+        BankAccount account1 =
+                new BankAccount("Elisha Benson", "12345", 500.0);
+
+        account1.withdraw(1200);   // ❌ Over limit
+        account1.withdraw(600);    // ✅ Allowed
+        account1.withdraw(100);    // ❌ Causes overdraft
+
+        account1.displayBalance();
+    }
+}
+
+
+
+
+public class BankAccount {
+
+    private double balance;
+
+    public BankAccount(double balance) {
+        this.balance = balance;
+    }
+
+    public void deposit(double amount) {
+        balance += amount;
+        System.out.println("Deposited: $" + amount + " | Balance: $" + balance);
+    }
+
+    public void withdraw(double amount) {
+        balance -= amount;
+        System.out.println("Withdrawn: $" + amount + " | Balance: $" + balance);
+    }
+
+    public double getBalance() {
+        return balance;
+    }
+}
+
+
+
+
+
+public class Main {
+
+    public static void main(String[] args) {
+
+        // Create account with initial balance $500
+        BankAccount account = new BankAccount(500);
+
+        // 🔁 WHILE LOOP: Deposit $50 until balance reaches $1000
+        while (account.getBalance() < 1000) {
+            account.deposit(50);
+        }
+
+        System.out.println("Balance has reached $1000");
+
+        // 🔁 DO-WHILE LOOP: Withdraw $100 until balance goes below $500
+        do {
+            account.withdraw(100);
+        } while (account.getBalance() >= 500);
+
+        System.out.println("Balance is now below $500");
+    }
+}
+
+
+
+
+
+public class BankAccount {
+
+    // private → only inside this class
+    private double balance;
+
+    // protected → same package OR subclasses
+    protected String accountStatus;
+
+    public BankAccount(double balance) {
+        this.balance = balance;
+        this.accountStatus = "Active"; // default status
+    }
+
+    public void deposit(double amount) {
+        balance += amount;
+    }
+
+    public void withdraw(double amount) {
+        balance -= amount;
+    }
+
+    // public method to freeze account
+    public void freezeAccount() {
+        accountStatus = "Frozen";
+        System.out.println("Account has been frozen.");
+    }
+
+    // public getter (safe access)
+    public String getAccountStatus() {
+        return accountStatus;
+    }
+}
+
+
+
+
+
+
+public class Main {
+
+    public static void main(String[] args) {
+
+        BankAccount account = new BankAccount(500);
+
+        // ❌ PRIVATE → NOT accessible
+        // System.out.println(account.balance);   // ERROR
+
+        // ❌ PROTECTED → NOT accessible from a normal class
+        // System.out.println(account.accountStatus); // ERROR (if different package)
+
+        // ✅ PUBLIC → accessible
+        System.out.println(account.getAccountStatus());
+
+        // Freeze the account
+        account.freezeAccount();
+
+        // Access through public method
+        System.out.println(account.getAccountStatus());
+    }
+}
+
+
+Reg no:29533/2025
+UNILAK
